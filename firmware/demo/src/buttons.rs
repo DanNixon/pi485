@@ -1,6 +1,6 @@
 use crate::ButtonResources;
 use defmt::info;
-use embassy_futures::select::{select3, Either3};
+use embassy_futures::select::{Either3, select3};
 use embassy_rp::gpio::{Input, Pull};
 use embassy_time::Timer;
 
