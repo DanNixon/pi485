@@ -1,6 +1,6 @@
 use crate::{Rs485Uart0Resources, Rs485Uart1Resources};
 use defmt::info;
-use embassy_futures::select::{select3, Either3};
+use embassy_futures::select::{Either3, select3};
 use embassy_rp::{
     bind_interrupts,
     peripherals::{UART0, UART1},

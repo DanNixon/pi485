@@ -8,9 +8,8 @@ use defmt::info;
 use defmt_rtt as _;
 use embassy_executor::Spawner;
 use embassy_rp::{
-    peripherals,
+    Peri, peripherals,
     uart::{Config, DataBits, Parity, StopBits},
-    Peri,
 };
 use embassy_sync::{blocking_mutex::raw::CriticalSectionRawMutex, pubsub::PubSubChannel};
 use heapless::Vec;

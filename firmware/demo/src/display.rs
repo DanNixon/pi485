@@ -5,18 +5,18 @@ use embassy_rp::{
     gpio::{Level, Output},
     pwm::{Pwm, SetDutyCycle},
 };
-use embassy_sync::blocking_mutex::{raw::NoopRawMutex, Mutex};
+use embassy_sync::blocking_mutex::{Mutex, raw::NoopRawMutex};
 use embassy_time::{Delay, Timer};
 use embedded_graphics::{
-    mono_font::{ascii::FONT_10X20, MonoTextStyle},
+    Drawable,
+    mono_font::{MonoTextStyle, ascii::FONT_10X20},
     pixelcolor::Rgb565,
     prelude::{DrawTarget, Primitive, WebColors},
     primitives::{Line, PrimitiveStyleBuilder, StrokeAlignment},
     text::{Alignment, Text},
-    Drawable,
 };
 use embedded_hal::digital::{ErrorType, OutputPin};
-use mipidsi::{interface::SpiInterface, models::ST7789, options::ColorInversion, Builder};
+use mipidsi::{Builder, interface::SpiInterface, models::ST7789, options::ColorInversion};
 
 #[embassy_executor::task]
 pub(super) async fn task(r: DisplayResources) {

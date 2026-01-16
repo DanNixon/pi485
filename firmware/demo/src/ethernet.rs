@@ -4,7 +4,7 @@ use embassy_embedded_hal::shared_bus::asynch::spi::SpiDeviceWithConfig;
 use embassy_executor::Spawner;
 use embassy_futures::yield_now;
 use embassy_net::{Stack, StackResources};
-use embassy_net_wiznet::{chip::W5500, Device, Runner, State};
+use embassy_net_wiznet::{Device, Runner, State, chip::W5500};
 use embassy_rp::{
     clocks::RoscRng,
     gpio::{Input, Level, Output, Pull},

@@ -1,7 +1,7 @@
-use crate::{UsbResources, RS485_TO_USB, USB_TO_RS485};
+use crate::{RS485_TO_USB, USB_TO_RS485, UsbResources};
 use defmt::{debug, info, warn};
 use embassy_executor::Spawner;
-use embassy_futures::select::{select, Either};
+use embassy_futures::select::{Either, select};
 use embassy_rp::{
     bind_interrupts,
     peripherals::USB,
@@ -9,9 +9,9 @@ use embassy_rp::{
 };
 use embassy_sync::pubsub::WaitResult;
 use embassy_usb::{
+    Config, UsbDevice,
     class::cdc_acm::{CdcAcmClass, State},
     driver::EndpointError,
-    Config, UsbDevice,
 };
 use heapless::Vec;
 use static_cell::StaticCell;
